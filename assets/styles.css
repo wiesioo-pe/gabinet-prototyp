@@ -859,3 +859,7 @@ html[data-palette][data-bg="brak"] body::after { background: none; }
 }
 .map-thumb:hover span, .map-thumb:focus-visible span { background: var(--ink); }
 .map-thumb:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Tytuł strony głównej (2026-12-08, uwaga Marty): dłuższy niż poprzedni, więc mniejszy od pozostałych h1,
+   żeby „psychotraumatologii” mieściło się obok zdjęcia; na wąskich ekranach dzieli je miękki dywiz w HTML. */
+.hero h1 { font-size: calc(clamp(2rem, 1.2rem + 3.2vw, 4rem) * var(--display-scale)); }

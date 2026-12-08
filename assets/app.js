@@ -242,6 +242,8 @@
   // --- Warianty do porównania przez klientkę: krój tytułów i tło (też przez ?font=…&bg=…) ---
   function initVariants() {
     var root = document.documentElement;
+    // Na stronie produkcyjnej wygląd jest stały: bez parametrów w adresie i bez zapisu w pamięci przeglądarki
+    if (root.hasAttribute("data-live")) return;
     var params = new URLSearchParams(window.location.search);
     [["font", "data-set-font", "proto-font"], ["bg", "data-set-bg", "proto-bg"], ["palette", "data-set-palette", "proto-palette"]].forEach(function (v) {
       var key = v[0], attr = v[1], storeKey = v[2];

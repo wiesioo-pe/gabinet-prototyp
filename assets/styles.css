@@ -723,7 +723,7 @@ html[data-palette="szalwia"] body::after { background: linear-gradient(rgb(244 2
 html[data-palette="szalwia"][data-bg="kwiaty"] body::after { background: linear-gradient(rgb(244 241 232 / 0.38), rgb(244 241 232 / 0.38)), url("img/tlo-kwiaty.jpg") center / cover no-repeat; }
 html[data-palette="szalwia"] .hero h1 em { color: #8A5A1C; }
 html[data-palette="szalwia"] .photo { background: linear-gradient(160deg, #EEEEE0 0%, #D3D8BF 55%, #AEB795 100%); }
-html[data-palette="szalwia"] .btn:hover { background: #4C5B41; border-color: #4C5B41; box-shadow: 0 10px 24px -12px rgb(90 107 78 / 0.6); }
+html[data-palette="szalwia"] .btn:not(.btn-ghost):hover { background: #4C5B41; border-color: #4C5B41; box-shadow: 0 10px 24px -12px rgb(90 107 78 / 0.6); }
 html[data-palette="szalwia"] .footer-title, html[data-palette="szalwia"] .footer-legal { color: #D9DBC8; }
 html[data-palette][data-bg="brak"] body::after { background: none; }
 

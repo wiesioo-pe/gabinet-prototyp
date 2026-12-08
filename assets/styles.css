@@ -861,5 +861,20 @@ html[data-palette][data-bg="brak"] body::after { background: none; }
 .map-thumb:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* Tytuł strony głównej (2026-12-08, uwaga Marty): dłuższy niż poprzedni, więc mniejszy od pozostałych h1,
-   żeby „psychotraumatologii” mieściło się obok zdjęcia; na wąskich ekranach dzieli je miękki dywiz w HTML. */
-.hero h1 { font-size: calc(clamp(2rem, 1.2rem + 3.2vw, 4rem) * var(--display-scale)); }
+   żeby „psychotraumatologii” mieściło się obok zdjęcia. Słów nie dzielimy (uwaga Marty, 2026-12-08):
+   na wąskich ekranach tytuł zmniejsza się tak, żeby najdłuższe słowo zmieściło się w kolumnie.
+   --title-fit = ok. 95% szerokości kolumny podzielone przez szerokość „psychotraumatologii” w em danego kroju
+   (zmierzone: Cormorant italic 7,12 em, Marcellus 9,16 em, Gilda 9,10 em). Pierwsza deklaracja to zapas
+   dla przeglądarek bez jednostek kontenera (cqi). */
+.hero-grid > :first-child { container-type: inline-size; }
+:root { --title-fit: 13.3cqi; }
+html[data-font="marcellus"], html[data-font="gilda"] { --title-fit: 10.4cqi; }
+.hero h1 { hyphens: manual; overflow-wrap: normal; font-size: calc(clamp(2rem, 1.2rem + 3.2vw, 4rem) * var(--display-scale)); }
+.hero h1 { font-size: min(calc(clamp(2rem, 1.2rem + 3.2vw, 4rem) * var(--display-scale)), var(--title-fit)); }
+
+/* Skan certyfikatu w sekcji „O mnie” (2026-12-08): miniatura otwierająca większą wersję */
+.cert { margin: 0; max-width: 22rem; }
+.cert a { display: block; border-radius: 0.5rem; overflow: hidden; box-shadow: 0 8px 24px rgb(60 35 20 / 0.10); }
+.cert img { display: block; width: 100%; height: auto; }
+.cert a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.cert figcaption { margin-top: 0.5rem; font-size: var(--step--1); color: var(--ink-2); }
